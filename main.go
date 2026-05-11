@@ -148,9 +148,9 @@ func main() {
 	}
 
 	if fm, ok := finalModel.(model); ok && fm.selectedIP != "" {
-		fmt.Printf("Connecting to %s via SSH...\n", fm.selectedIP)
+		fmt.Printf("Connecting to root@%s via SSH...\n", fm.selectedIP)
 
-		sshCmd := exec.Command("ssh", fm.selectedIP)
+		sshCmd := exec.Command("ssh", "root@"+fm.selectedIP)
 		sshCmd.Stdin = os.Stdin
 		sshCmd.Stdout = os.Stdout
 		sshCmd.Stderr = os.Stderr
